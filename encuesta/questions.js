@@ -50,10 +50,11 @@ window.TERMIKA = {
       options: ['Sí', 'No'] },
     { id: 'q11', type: 'text', long: true, title: '¿Qué crees que pasa con el suero de leche una vez generado en la planta?', placeholder: 'Escribe lo que crees', required: true },
 
-    { id: 's3', type: 'story', label: 'El suero de leche',
+    { id: 's3', type: 'story', label: 'El suero de leche', bigAfter: true,
+      title: 'Al hacer queso, la leche se separa en dos: queso y suero.',
+      body: 'El suero es el líquido que sobra. Contiene proteínas y azúcares de la leche, por lo que es un alimento.',
       big: '9 L', bigUnit: 'de suero por cada kilo de queso',
-      title: 'Del queso sale un segundo producto: el suero de leche.',
-      body: 'Es un líquido con proteínas y azúcares de la leche, es decir, un alimento. Cuando se aprovecha sigue siendo alimento; cuando se descarta pasa a ser residuo.',
+      after: 'Si el suero se aprovecha, sigue siendo alimento. Si se descarta, pasa a ser residuo.',
       note: 'Estimación: entre 8 y 9 litros por kilo de queso (ICYTAL-UACh, 2023).' },
 
     { id: 'q12', type: 'single', title: '¿Sabías que el suero de leche contiene proteínas y se usa como ingrediente de otros alimentos?', required: true,

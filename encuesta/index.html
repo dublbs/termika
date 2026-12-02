@@ -170,12 +170,15 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
     else if (s.type === 'story') {
       if (s.label) wrap.appendChild(el('span', 'label', s.label));
-      if (s.big) {
+      var bigBlock = function () {
+        if (!s.big) return;
         wrap.appendChild(el('p', 'big' + (s.big.length > 5 ? ' long' : ''), s.big));
         wrap.appendChild(el('p', 'bigunit', s.bigUnit));
-      }
-      h = el('h1', s.big ? 'big-title' : '', s.title); wrap.appendChild(h);
+      };
+      if (!s.bigAfter) bigBlock();
+      h = el('h1', s.big && !s.bigAfter ? 'big-title' : '', s.title); wrap.appendChild(h);
       if (s.body) wrap.appendChild(el('p', 'body', s.body));
+      if (s.bigAfter) { bigBlock(); if (s.after) wrap.appendChild(el('p', 'body', s.after)); }
       if (s.drops) {
         var card = el('div', 'card'); var dr = el('div', 'drops');
         for (var d = 0; d < s.drops.ok + s.drops.lost; d++) dr.appendChild(drop(d < s.drops.ok ? '#9FD356' : '#FA824C'));
