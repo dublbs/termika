@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F5F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 1.5C12 1.5 4 11 4 18a8 8 0 0016 0c0-7-8-16.5-8-16.5z' fill='%23FA824C'/%3E%3C/svg%3E">
+<title>Energía y residuos en la industria láctea · Encuesta de investigación</title>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --cream:#F7F5F2; --white:#fff; --ink:#103900; --muted:#6B7A66; --line:#E7E3DC;
+  --orange:#FA824C; --green:#9FD356; --blue:#275DAD;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100dvh}
+.top{display:flex;align-items:center;gap:12px;padding:14px 20px 10px;max-width:640px;width:100%;margin:0 auto}
+.brand{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#back{appearance:none;border:1px solid var(--line);background:var(--white);color:var(--ink);width:36px;height:36px;border-radius:999px;font:inherit;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+#back[hidden]{display:grid;visibility:hidden}
+.progress{height:4px;background:var(--line);max-width:600px;width:calc(100% - 40px);margin:0 auto;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .4s ease}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column}
+.screen{display:flex;flex-direction:column;gap:18px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.progress i{transition:none}}
+.label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-size:clamp(24px,5.6vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.045em;outline:none}
+h1:focus,h1:focus-visible{outline:none}
+h1.big-title{font-size:clamp(22px,5vw,26px)}
+.body{margin:0;font-size:17px;color:var(--ink);opacity:.86}
+.hint{margin:-6px 0 0;font-size:14px;color:var(--muted)}
+.note{margin:0;font-size:12px;color:var(--muted)}
+.big{font-size:clamp(60px,18vw,88px);line-height:1;font-weight:800;letter-spacing:-.06em;color:var(--orange);margin:6px 0 0}
+.big.long{font-size:clamp(44px,13.5vw,68px)}
+.bigunit{margin:-6px 0 4px;font-size:17px;font-weight:500}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.drops{display:flex;gap:6px;justify-content:space-between}
+.drops svg{width:100%;max-width:30px;height:auto}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.legend span{display:flex;gap:10px;align-items:flex-start}
+.legend b{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;text-align:left;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s,transform .1s,background .15s}
+.opt:hover{border-color:#cfc9bd}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--muted);background:var(--cream)}
+.opt[aria-checked="true"]{border:2px solid var(--ink);padding:13px 15px;background:var(--white)}
+.opt[aria-checked="true"] .k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.scale{display:flex;gap:8px}
+.scale .opt{flex:1;justify-content:center;padding:16px 0;font-size:18px;font-weight:700}
+.scale-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:-4px}
+input[type=text],input[type=email],textarea,select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;transition:border-color .15s}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--ink)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23103900' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+.actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+.btn{appearance:none;font:inherit;font-size:16px;font-weight:600;border-radius:999px;height:54px;padding:0 28px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:10px;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.28;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.hint-keys{font-size:12px;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.err{color:var(--orange);font-weight:600;font-size:15px;margin:0}
+.check{width:56px;height:56px;border-radius:50%;background:rgba(159,211,86,.3);display:grid;place-items:center}
+@media (max-width:480px){.hint-keys{display:none}}
+@media (min-width:768px){main{justify-content:center;padding-bottom:10vh}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="back" type="button" aria-label="Volver a la pregunta anterior" hidden>←</button>
+  <span class="brand">Termika · Encuesta</span>
+</header>
+<div class="progress" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
+<main id="stage" aria-live="polite"></main>
+<input class="hp" type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<noscript><p style="padding:20px">Esta encuesta necesita JavaScript para funcionar.</p></noscript>
+<script src="questions.js"></script>
+<script>
+(function () {
+  var S = window.TERMIKA.screens;
+  var A = {};            // respuestas
+  var contact = '';
+  var i = 0;
+  var stage = document.getElementById('stage');
+  var bar = document.getElementById('bar');
+  var backBtn = document.getElementById('back');
+  var locked = false;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function visible(s) { return s.type !== 'contact' || A.q23 === 'Sí'; }
+  function nextIdx(f) { var j = f + 1; while (j < S.length && !visible(S[j])) j++; return j; }
+  function prevIdx(f) { var j = f - 1; while (j >= 0 && !visible(S[j])) j--; return j; }
+  function answered(s) {
+    var v = A[s.id];
+    if (s.type === 'multi') return Array.isArray(v) && v.length > 0;
+    if (s.type === 'text' || s.type === 'contact') return !!(v && v.trim()) || !s.required;
+    return v !== undefined && v !== '';
+  }
+  function progress() {
+    var total = S.filter(visible).length - 1, pos = S.slice(0, i).filter(visible).length;
+    var pct = Math.min(100, Math.round(pos / Math.max(total, 1) * 100));
+    bar.style.width = pct + '%';
+    bar.parentNode.setAttribute('aria-valuenow', pct);
+  }
+  function drop(color) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 30'); svg.setAttribute('aria-hidden', 'true');
+    var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M12 1.5C12 1.5 4 11 4 18a8 8 0 0016 0c0-7-8-16.500-8-16.500z');
+    p.setAttribute('fill', color); svg.appendChild(p); return svg;
+  }
+  function go(j) {
+    if (locked) return;
+    i = j; render();
+  }
+  function next() {
+    var s = S[i];
+    if (s.type === 'text' || s.type === 'contact') {
+      var inp = stage.querySelector('input[type=text],input[type=email],textarea');
+      if (inp) { var val = inp.value.trim(); if (val) A[s.id] = val; else delete A[s.id]; }
+    }
+    if (s.type === 'contact') { contact = A.contact || ''; delete A.contact; }
+    if (s.required && !answered(s)) return;
+    go(nextIdx(i));
+  }
+  function back() { var j = prevIdx(i); if (j >= 0) go(j); }
+  backBtn.addEventListener('click', back);
+
+  function actions(s, opts) {
+    opts = opts || {};
+    var row = el('div', 'actions');
+    var b = el('button', 'btn', opts.label || 'Continuar');
+    b.type = 'button';
+    b.appendChild(el('span', null, '→'));
+    if (opts.disabled) b.disabled = true;
+    b.addEventListener('click', next);
+    row.appendChild(b);
+    if (opts.keys) row.appendChild(el('span', 'hint-keys', opts.keys));
+    return row;
+  }
+
+  function render() {
+    var s = S[i];
+    stage.textContent = '';
+    backBtn.hidden = (s.type === 'welcome' || s.type === 'end');
+    progress();
+    var wrap = el('section', 'screen');
+    var h;
+
+    if (s.type === 'welcome') {
+      wrap.appendChild(el('span', 'label', 'Investigación académica'));
+      h = el('h1', null, s.title); wrap.appendChild(h);
+      wrap.appendChild(el('p', 'body', s.body));
+      var row = el('div', 'actions'); var b = el('button', 'btn', s.button); b.type = 'button';
+      b.appendChild(el('span', null, '→')); b.addEventListener('click', next); row.appendChild(b);
+      wrap.appendChild(row);
+    }
+
+    else if (s.type === 'story') {
+      if (s.label) wrap.appendChild(el('span', 'label', s.label));
+      if (s.big) {
+        wrap.appendChild(el('p', 'big' + (s.big.length > 5 ? ' long' : ''), s.big));
+        wrap.appendChild(el('p', 'bigunit', s.bigUnit));
+      }
+      h = el('h1', s.big ? 'big-title' : '', s.title); wrap.appendChild(h);
+      if (s.body) wrap.appendChild(el('p', 'body', s.body));
+      if (s.drops) {
+        var card = el('div', 'card'); var dr = el('div', 'drops');
+        for (var d = 0; d < s.drops.ok + s.drops.lost; d++) dr.appendChild(drop(d < s.drops.ok ? '#9FD356' : '#FA824C'));
+        card.appendChild(dr);
+        var lg = el('div', 'legend');
+        [['#9FD356', s.drops.okLabel], ['#FA824C', s.drops.lostLabel]].forEach(function (x) {
+          var l = el('span'); var dot = el('b'); dot.style.background = x[0]; l.appendChild(dot); l.appendChild(el('span', null, x[1])); lg.appendChild(l);
+        });
+        card.appendChild(lg); wrap.appendChild(card);
+      }
+      if (s.note) wrap.appendChild(el('p', 'note', s.note));
+      wrap.appendChild(actions(s, { keys: 'Presiona Enter' }));
+    }
+
+    else if (s.type === 'single' || s.type === 'yesno' || s.type === 'multi') {
+      h = el('h1', null, s.title); wrap.appendChild(h);
+      if (s.hint) wrap.appendChild(el('p', 'hint', s.hint));
+      if (s.note) wrap.appendChild(el('p', 'note', s.note));
+      var list = el('div', 'opts'); list.setAttribute('role', s.type === 'multi' ? 'group' : 'radiogroup');
+      var multi = s.type === 'multi';
+      var cont;
+      s.options.forEach(function (o, n) {
+        var btn = el('button', 'opt'); btn.type = 'button';
+        btn.setAttribute('role', multi ? 'checkbox' : 'radio');
+        var sel = multi ? (A[s.id] || []).indexOf(o) >= 0 : A[s.id] === o;
+        btn.setAttribute('aria-checked', sel ? 'true' : 'false');
+        btn.dataset.key = String.fromCharCode(97 + n);
+        btn.appendChild(el('span', 'k', String.fromCharCode(65 + n)));
+        btn.appendChild(el('span', null, o));
+        btn.addEventListener('click', function () { pick(s, o, btn, list, cont); });
+        list.appendChild(btn);
+      });
+      wrap.appendChild(list);
+      if (multi) { cont = actions(s, { disabled: !answered(s) }); wrap.appendChild(cont); }
+    }
+
+    else if (s.type === 'scale') {
+      h = el('h1', null, s.title); wrap.appendChild(h);
+      var sc = el('div', 'scale'); sc.setAttribute('role', 'radiogroup');
+      for (var v = s.scale.min; v <= s.scale.max; v++) (function (val) {
+        var btn = el('button', 'opt', String(val)); btn.type = 'button';
+        btn.setAttribute('role', 'radio'); btn.dataset.key = String(val);
+        btn.setAttribute('aria-checked', A[s.id] === String(val) ? 'true' : 'false');
+        btn.addEventListener('click', function () { pick(s, String(val), btn, sc); });
+        sc.appendChild(btn);
+      })(v);
+      wrap.appendChild(sc);
+      var lb = el('div', 'scale-labels'); lb.appendChild(el('span', null, s.scale.left)); lb.appendChild(el('span', null, s.scale.right));
+      wrap.appendChild(lb);
+    }
+
+    else if (s.type === 'select') {
+      h = el('h1', null, s.title); wrap.appendChild(h);
+      var sel = el('select'); sel.setAttribute('aria-label', s.title);
+      var ph = el('option', null, 'Selecciona una opción'); ph.value = ''; sel.appendChild(ph);
+      s.options.forEach(function (o) { var op = el('option', null, o); op.value = o; if (A[s.id] === o) op.selected = true; sel.appendChild(op); });
+      wrap.appendChild(sel);
+      var ca = actions(s, { disabled: !A[s.id] }); wrap.appendChild(ca);
+      sel.addEventListener('change', function () { A[s.id] = sel.value; ca.querySelector('.btn').disabled = !sel.value; });
+    }
+
+    else if (s.type === 'text' || s.type === 'contact') {
+      h = el('h1', null, s.title); wrap.appendChild(h);
+      if (s.hint) wrap.appendChild(el('p', 'hint', s.hint));
+      var inp = s.long ? el('textarea') : el('input');
+      if (!s.long) inp.type = s.type === 'contact' ? 'email' : 'text';
+      inp.maxLength = s.long ? 600 : 200;
+      inp.placeholder = s.placeholder || '';
+      inp.setAttribute('aria-label', s.title);
+      var key = s.type === 'contact' ? 'contact' : s.id;
+      if (s.type === 'contact') inp.autocomplete = 'off';
+      inp.value = (s.type === 'contact' ? contact : A[s.id]) || '';
+      wrap.appendChild(inp);
+      var req = !!s.required;
+      var ac = actions(s, { label: (!req && !inp.value.trim()) ? 'Omitir' : 'Continuar', disabled: req && !inp.value.trim(), keys: s.long ? 'Ctrl + Enter para continuar' : 'Presiona Enter' });
+      wrap.appendChild(ac);
+      inp.addEventListener('input', function () {
+        var has = !!inp.value.trim(); var bt = ac.querySelector('.btn');
+        bt.disabled = req && !has;
+        bt.firstChild.textContent = (!req && !has) ? 'Omitir' : 'Continuar';
+        if (has) A[key] = inp.value.trim(); else delete A[key];
+      });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (!s.long || e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!ac.querySelector('.btn').disabled) next(); }
+      });
+      h.tabIndex = -1; stage.appendChild(wrap); setTimeout(function () { inp.focus(); }, 60); return finish(wrap);
+    }
+
+    else if (s.type === 'end') {
+      var ck = el('div', 'check'); ck.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#103900" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+      wrap.appendChild(ck);
+      h = el('h1', null, 'Enviando tus respuestas…'); wrap.appendChild(h);
+      var st = el('p', 'body', ''); wrap.appendChild(st);
+      stage.appendChild(wrap); finish(wrap); return submit(h, st, wrap);
+    }
+
+    if (h) h.tabIndex = -1;
+    stage.appendChild(wrap);
+    finish(wrap);
+  }
+  function finish(wrap) {
+    var h = wrap.querySelector('h1'); if (h && S[i].type !== 'text' && S[i].type !== 'contact') h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function pick(s, o, btn, list, cont) {
+    if (s.type === 'multi') {
+      var cur = A[s.id] || []; var k = cur.indexOf(o);
+      if (k >= 0) cur.splice(k, 1); else cur.push(o);
+      A[s.id] = cur;
+      btn.setAttribute('aria-checked', k >= 0 ? 'false' : 'true');
+      if (cont) cont.querySelector('.btn').disabled = !answered(s);
+      return;
+    }
+    A[s.id] = o;
+    Array.prototype.forEach.call(list.children, function (c) { c.setAttribute('aria-checked', c === btn ? 'true' : 'false'); });
+    locked = true;
+    setTimeout(function () { locked = false; go(nextIdx(i)); }, 260);
+  }
+
+  function submit(h, st, wrap) {
+    var payload = { answers: A, contact: A.q23 === 'Sí' ? contact : '', hp: document.getElementById('hp').value };
+    function send() {
+      h.textContent = 'Enviando tus respuestas…'; st.textContent = '';
+      var old = wrap.querySelector('.actions'); if (old) old.remove();
+      fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function () {
+          bar.style.width = '100%';
+          h.textContent = S[S.length - 1].title; st.textContent = S[S.length - 1].body;
+        })
+        .catch(function () {
+          h.textContent = 'No se pudo enviar';
+          st.textContent = 'Revisa tu conexión e intenta de nuevo. Tus respuestas siguen en esta pantalla.';
+          st.className = 'err';
+          var row = el('div', 'actions'); var rb = el('button', 'btn', 'Reintentar'); rb.type = 'button';
+          rb.addEventListener('click', function () { st.className = 'body'; send(); });
+          row.appendChild(rb); wrap.appendChild(row);
+        });
+    }
+    send();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var s = S[i], tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (s.type === 'welcome' || s.type === 'story') { if (e.key === 'Enter') { e.preventDefault(); next(); } return; }
+    var btn = stage.querySelector('.opt[data-key="' + e.key.toLowerCase() + '"]');
+    if (btn) { e.preventDefault(); btn.click(); return; }
+    if (e.key === 'Enter' && s.type === 'multi' && answered(s)) { e.preventDefault(); next(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

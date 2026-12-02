@@ -1,0 +1,14 @@
+{
+  "name": "termika-encuesta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Encuesta ciudadana anónima de Termika (formulario, guardado en Vercel Blob y panel privado).",
+  "scripts": {
+    "dev": "node dev/dev-server.js",
+    "test": "node dev/test-api.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

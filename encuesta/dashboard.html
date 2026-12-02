@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cpath d='M12 1.5C12 1.5 4 11 4 18a8 8 0 0016 0c0-7-8-16.5-8-16.5z' fill='%23FA824C'/%3E%3C/svg%3E">
+<title>Termika · Panel de la encuesta</title>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--cream:#F7F5F2;--white:#fff;--ink:#103900;--muted:#6B7A66;--line:#E7E3DC;--orange:#FA824C;--green:#9FD356;--blue:#275DAD;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+.label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{margin:4px 0 0;font-size:30px;font-weight:700;letter-spacing:-.045em;line-height:1.15}
+h1 em{font-style:normal;color:var(--orange)}
+h2{margin:36px 0 12px;font-size:20px;font-weight:700;letter-spacing:-.03em}
+h3{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi .n{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:1.05;color:var(--orange)}
+.kpi .n.s{font-size:22px;color:var(--ink);letter-spacing:-.02em;font-weight:700;padding-top:14px}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{appearance:none;font:inherit;font-size:14px;font-weight:600;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--white);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.bars{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.bar-row .t{grid-column:1 / -1;display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.bar-row .v{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{grid-column:1 / -1;height:10px;background:var(--cream);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--orange);border-radius:999px;min-width:2px}
+.tag{font-size:11px;font-weight:600;background:rgba(159,211,86,.3);border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.meta{color:var(--muted);font-size:13px;margin-top:2px}
+.days{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:12px;overflow-x:auto;padding-bottom:2px}
+.days div{flex:1 0 8px;max-width:26px;background:rgba(250,130,76,.38);border-radius:4px 4px 2px 2px;position:relative;min-height:3px}
+.days div:last-child{background:var(--orange)}
+.days small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap}
+.daywrap{padding-bottom:20px}
+.texts{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto}
+.texts li{background:var(--cream);border-radius:14px;padding:10px 14px;font-size:14px}
+textarea{width:100%;min-height:220px;font:inherit;font-size:14px;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--ink);outline:none}
+input[type=password]{width:100%;font:inherit;font-size:17px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;background:var(--white);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--ink)}
+.login{max-width:420px;margin:12vh auto 0}
+.err{color:var(--orange);font-weight:600;margin:10px 0 0}
+.chip{display:inline-block;font-size:11px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--white)}
+.empty{color:var(--muted);padding:24px 0;text-align:center}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="questions.js"></script>
+<script>
+(function () {
+  var S = window.TERMIKA.screens;
+  var app = document.getElementById('app');
+  var KEY_STORE = 'termika_panel_key';
+  var data = null;
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var TZ = 'America/Santiago';
+  function dayKey(iso) { return new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ }); }
+  function fmtDate(iso) { return new Date(iso).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }); }
+  function pct(n, d) { return d ? (Math.round(n / d * 1000) / 10).toString().replace('.', ',') + ' %' : '0 %'; }
+
+  /* ---------- acceso ---------- */
+  function showLogin(msg) {
+    app.textContent = '';
+    var box = el('div', 'login card');
+    box.appendChild(el('span', 'label', 'Termika · Panel privado'));
+    var h = el('h1', null, 'Encuesta ciudadana'); box.appendChild(h);
+    var f = el('form'); f.style.cssText = 'display:flex;flex-direction:column;gap:12px;margin-top:16px';
+    var inp = el('input'); inp.type = 'password'; inp.placeholder = 'Clave del panel'; inp.autocomplete = 'current-password'; inp.setAttribute('aria-label', 'Clave del panel');
+    var b = el('button', 'btn', 'Entrar'); b.type = 'submit';
+    f.appendChild(inp); f.appendChild(b);
+    if (msg) f.appendChild(el('p', 'err', msg));
+    f.addEventListener('submit', function (e) { e.preventDefault(); if (inp.value) load(inp.value); });
+    box.appendChild(f); app.appendChild(box); inp.focus();
+  }
+
+  function load(key, quiet) {
+    if (!quiet) { app.textContent = ''; app.appendChild(el('p', 'empty', 'Cargando respuestas…')); }
+    fetch('/api/results', { headers: { 'x-dashboard-key': key }, cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.status === 401) { sessionStorage.removeItem(KEY_STORE); return showLogin('Clave incorrecta.'); }
+        if (!x.ok) { return showLogin(x.j && x.j.error ? x.j.error : 'No se pudo leer.'); }
+        sessionStorage.setItem(KEY_STORE, key); data = x.j; render();
+      })
+      .catch(function () { showLogin('Sin conexión con el servidor.'); });
+  }
+
+  /* ---------- cálculos ---------- */
+  function counts(s, rows) {
+    var c = {}; (s.options || []).forEach(function (o) { c[o] = 0; });
+    if (s.type === 'scale') for (var v = s.scale.min; v <= s.scale.max; v++) c[String(v)] = 0;
+    var base = 0;
+    rows.forEach(function (r) {
+      var a = r.a[s.id]; if (a === undefined) return; base++;
+      (Array.isArray(a) ? a : [a]).forEach(function (o) { c[o] = (c[o] || 0) + 1; });
+    });
+    return { c: c, base: base };
+  }
+  function avg(s, rows) {
+    var t = 0, n = 0; rows.forEach(function (r) { var v = parseFloat(r.a[s.id]); if (!isNaN(v)) { t += v; n++; } });
+    return n ? t / n : null;
+  }
+  function esc(v) { v = Array.isArray(v) ? v.join(' | ') : (v == null ? '' : String(v)); return '"' + v.replace(/"/g, '""') + '"'; }
+
+  function barsFor(s, rows) {
+    var k = counts(s, rows), box = el('div', 'bars');
+    var keys = s.type === 'scale' ? Object.keys(k.c) : (s.options || []).concat(Object.keys(k.c).filter(function (o) { return (s.options || []).indexOf(o) < 0; }));
+    keys.forEach(function (o) {
+      var n = k.c[o] || 0, row = el('div', 'bar-row'), t = el('div', 't');
+      var lab = el('span', null, s.type === 'scale' ? o + (o === String(s.scale.min) ? ' · ' + s.scale.left : o === String(s.scale.max) ? ' · ' + s.scale.right : '') : o);
+      if (s.ref === o) lab.appendChild(el('span', 'tag', 'Cifra de la memoria'));
+      t.appendChild(lab); t.appendChild(el('span', 'v', n + ' · ' + pct(n, k.base)));
+      var tr = el('div', 'track'), fill = el('i'); fill.style.width = (k.base ? n / k.base * 100 : 0) + '%'; tr.appendChild(fill);
+      row.appendChild(t); row.appendChild(tr); box.appendChild(row);
+    });
+    return { box: box, base: k.base };
+  }
+  function qCard(s, rows) {
+    var card = el('div', 'card'); card.appendChild(el('h3', null, s.group === 'perfil' ? s.short : ('Pregunta ' + s.id.slice(1) + '. ' + s.title)));
+    if (s.type === 'text') {
+      var txt = rows.map(function (r) { return r.a[s.id]; }).filter(Boolean);
+      card.appendChild(el('p', 'meta', txt.length + ' respuestas escritas'));
+      var ul = el('ul', 'texts'); txt.forEach(function (t) { ul.appendChild(el('li', null, t)); }); card.appendChild(ul);
+      return card;
+    }
+    var b = barsFor(s, rows);
+    var a = s.type === 'scale' ? avg(s, rows) : null;
+    card.appendChild(el('p', 'meta', b.base + ' respuestas' + (a != null ? ' · promedio ' + a.toFixed(1).replace('.', ',') + ' de ' + s.scale.max : '')));
+    card.appendChild(b.box); return card;
+  }
+
+  function topOf(id, rows) {
+    var s = S.filter(function (x) { return x.id === id; })[0], k = counts(s, rows), best = null;
+    Object.keys(k.c).forEach(function (o) { if (best === null || k.c[o] > k.c[best]) best = o; });
+    return best === null || !k.base ? null : { label: best, n: k.c[best], base: k.base };
+  }
+  function summary(rows) {
+    if (!rows.length) return 'Sin respuestas todavía.';
+    var d1 = fmtDate(rows[0].t), d2 = fmtDate(rows[rows.length - 1].t), n = rows.length;
+    var L = [];
+    L.push('Encuesta ciudadana en línea, anónima, aplicada ' + (d1 === d2 ? 'el ' + d1 : 'entre el ' + d1 + ' y el ' + d2) + '. Respondieron ' + n + ' personas.');
+    var perfil = [];
+    [['p_genero', 'género'], ['p_edad', 'tramo de edad'], ['p_educ', 'nivel educacional'], ['p_ocup', 'ocupación']].forEach(function (x) {
+      var t = topOf(x[0], rows); if (t) perfil.push('predomina ' + (x[1] === 'ocupación' ? 'la ocupación' : x[1] === 'género' ? 'el género' : x[1] === 'tramo de edad' ? 'el tramo' : 'el nivel') + ' «' + t.label + '» (' + pct(t.n, t.base) + ')');
+    });
+    if (perfil.length) L.push('Perfil: ' + perfil.join('; ') + '.');
+    function line(id, txt) { var t = topOf(id, rows); if (t) L.push(txt.replace('{x}', '«' + t.label + '»').replace('{p}', pct(t.n, t.base))); }
+    line('q13', 'Sobre el volumen de suero generado en un año, la respuesta más frecuente fue {x} ({p}). La estimación de la memoria supera los 1.000 millones de litros.');
+    line('q14', 'Sobre la parte del suero con destino registrado, la respuesta más frecuente fue {x} ({p}). La estimación de la memoria indica menos de 50 %.');
+    line('q15', 'A la pregunta por un registro público del suero, la respuesta más frecuente fue {x} ({p}).');
+    var s17 = S.filter(function (x) { return x.id === 'q17'; })[0], s20 = S.filter(function (x) { return x.id === 'q20'; })[0];
+    var a17 = avg(s17, rows), a20 = avg(s20, rows);
+    if (a17 != null) L.push('La utilidad de conocer cuánto suero genera cada planta y adónde va obtuvo un promedio de ' + a17.toFixed(1).replace('.', ',') + ' sobre 5.');
+    if (a20 != null) L.push('La prioridad de un registro público del suero obtuvo un promedio de ' + a20.toFixed(1).replace('.', ',') + ' sobre 5.');
+    line('q19', 'Quién debería llevar y publicar el registro: la respuesta más frecuente fue {x} ({p}).');
+    var yes = rows.filter(function (r) { return r.a.q23 === 'Sí'; }).length;
+    L.push(yes + ' de ' + n + ' personas (' + pct(yes, n) + ') expresaron disposición a participar en futuras entrevistas.');
+    return L.join('\n\n');
+  }
+
+  function download(rows) {
+    var heads = ['fecha_hora'].concat(S.filter(function (s) { return s.id[0] === 'p' || s.id[0] === 'q'; }).map(function (s) { return s.id; }));
+    var ids = heads.slice(1);
+    var lines = [heads.map(esc).join(',')];
+    rows.forEach(function (r) { lines.push([esc(r.t)].concat(ids.map(function (id) { return esc(r.a[id]); })).join(',')); });
+    var blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'encuesta-termika-' + dayKey(new Date().toISOString()) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------- vista ---------- */
+  function render() {
+    var rows = data.responses, n = rows.length;
+    app.textContent = '';
+    var head = el('div'); head.appendChild(el('span', 'label', 'Termika · Panel privado'));
+    var h = el('h1'); h.textContent = 'Encuesta '; var em = el('em', null, 'ciudadana'); h.appendChild(em); head.appendChild(h);
+    head.appendChild(el('p', 'meta', 'Actualizado ' + new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', timeZone: TZ }) + ' · hora de Chile'));
+    app.appendChild(head);
+
+    var k = el('div', 'grid kpis'); k.style.marginTop = '18px';
+    function kpi(val, label, small) { var c = el('div', 'card kpi'); c.appendChild(el('div', 'n' + (small ? ' s' : ''), val)); c.appendChild(el('div', 'l', label)); k.appendChild(c); }
+    kpi(String(n), 'Respuestas');
+    kpi(n ? fmtDate(rows[0].t) : '—', 'Primera respuesta', true);
+    kpi(n ? fmtDate(rows[n - 1].t) : '—', 'Última respuesta', true);
+    var yes = rows.filter(function (r) { return r.a.q23 === 'Sí'; }).length;
+    kpi(String(yes), 'Dispuestas a entrevistas');
+    app.appendChild(k);
+
+    var tb = el('div', 'toolbar');
+    var bR = el('button', 'btn ghost', 'Actualizar'); bR.type = 'button'; bR.addEventListener('click', function () { load(sessionStorage.getItem(KEY_STORE), true); });
+    var bC = el('button', 'btn', 'Descargar CSV'); bC.type = 'button'; bC.disabled = !n; bC.addEventListener('click', function () { download(rows); });
+    var bK = el('button', 'btn ghost', 'Ver correos de contacto'); bK.type = 'button';
+    var bX = el('button', 'btn ghost', 'Salir'); bX.type = 'button'; bX.addEventListener('click', function () { sessionStorage.removeItem(KEY_STORE); data = null; showLogin(); });
+    tb.appendChild(bR); tb.appendChild(bC); tb.appendChild(bK); tb.appendChild(bX); app.appendChild(tb);
+    var kBox = el('div'); app.appendChild(kBox);
+    bK.addEventListener('click', function () {
+      kBox.textContent = '';
+      fetch('/api/results?contacts=1', { headers: { 'x-dashboard-key': sessionStorage.getItem(KEY_STORE) }, cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var c = el('div', 'card'); c.style.marginTop = '14px'; c.appendChild(el('h3', null, (j.contacts || []).length + ' correos de contacto'));
+          var ul = el('ul', 'texts'); (j.contacts || []).forEach(function (m) { ul.appendChild(el('li', null, m)); }); c.appendChild(ul); kBox.appendChild(c);
+        }).catch(function () { kBox.appendChild(el('p', 'err', 'No se pudieron leer los correos.')); });
+    });
+
+    if (!n) { var e = el('div', 'card'); e.style.marginTop = '24px'; e.appendChild(el('p', 'empty', 'Todavía no hay respuestas. Aparecerán aquí apenas alguien termine la encuesta.')); app.appendChild(e); return; }
+
+    // respuestas por día
+    app.appendChild(el('h2', null, 'Respuestas por día'));
+    var byDay = {}; rows.forEach(function (r) { var d = dayKey(r.t); byDay[d] = (byDay[d] || 0) + 1; });
+    var keys = Object.keys(byDay).sort(), max = Math.max.apply(null, keys.map(function (d) { return byDay[d]; }));
+    var dc = el('div', 'card daywrap'), dd = el('div', 'days');
+    keys.forEach(function (d) { var b = el('div'); b.style.height = Math.max(3, byDay[d] / max * 100) + '%'; b.title = d + ': ' + byDay[d]; b.appendChild(el('small', null, d.slice(5).replace('-', '/') + ' · ' + byDay[d])); dd.appendChild(b); });
+    dc.appendChild(dd); app.appendChild(dc);
+
+    // perfil
+    app.appendChild(el('h2', null, 'Perfil de quienes respondieron'));
+    var pg = el('div', 'grid two');
+    S.filter(function (s) { return s.group === 'perfil' && s.type !== 'text'; }).forEach(function (s) { pg.appendChild(qCard(s, rows)); });
+    // comunas
+    var cc = {}; rows.forEach(function (r) { var c = (r.a.p_comuna || '').trim(); if (c) { var key = c.toLowerCase(); cc[key] = cc[key] || { name: c, n: 0 }; cc[key].n++; } });
+    var cl = Object.keys(cc).map(function (x) { return cc[x]; }).sort(function (a, b) { return b.n - a.n; });
+    var cm = el('div', 'card'); cm.appendChild(el('h3', null, 'Comuna de residencia')); cm.appendChild(el('p', 'meta', cl.length + ' comunas distintas'));
+    var cb = el('div', 'bars'); var total = cl.reduce(function (a, b) { return a + b.n; }, 0);
+    cl.slice(0, 12).forEach(function (c) { var row = el('div', 'bar-row'), t = el('div', 't'); t.appendChild(el('span', null, c.name)); t.appendChild(el('span', 'v', c.n + ' · ' + pct(c.n, total))); var tr = el('div', 'track'), f = el('i'); f.style.width = (c.n / total * 100) + '%'; tr.appendChild(f); row.appendChild(t); row.appendChild(tr); cb.appendChild(row); });
+    cm.appendChild(cb); pg.appendChild(cm); app.appendChild(pg);
+
+    // resultados por pregunta
+    app.appendChild(el('h2', null, 'Resultados por pregunta'));
+    var qg = el('div', 'grid two');
+    S.filter(function (s) { return /^q\d+$/.test(s.id); }).forEach(function (s) { qg.appendChild(qCard(s, rows)); });
+    app.appendChild(qg);
+
+    // texto para la memoria
+    app.appendChild(el('h2', null, 'Texto para los apartados 4.1.3 y 4.2.6'));
+    var sc = el('div', 'card'); sc.appendChild(el('p', 'meta', 'Borrador generado con los datos actuales. Se edita antes de pegar en la memoria.'));
+    var ta = el('textarea'); ta.value = summary(rows); ta.style.marginTop = '10px'; sc.appendChild(ta);
+    var cp = el('button', 'btn', 'Copiar texto'); cp.type = 'button'; cp.style.marginTop = '12px';
+    cp.addEventListener('click', function () { (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(function () { cp.textContent = 'Copiado'; setTimeout(function () { cp.textContent = 'Copiar texto'; }, 1500); }).catch(function () { ta.select(); }); });
+    sc.appendChild(cp); app.appendChild(sc);
+  }
+
+  var saved = sessionStorage.getItem(KEY_STORE);
+  if (saved) load(saved); else showLogin();
+})();
+</script>
+</body>
+</html>
