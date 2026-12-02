@@ -37,6 +37,11 @@ h1.big-title{font-size:clamp(22px,5vw,26px)}
 .note{margin:0;font-size:12px;color:var(--muted)}
 .big{font-size:clamp(60px,18vw,88px);line-height:1;font-weight:800;letter-spacing:-.06em;color:var(--orange);margin:6px 0 0}
 .big.long{font-size:clamp(44px,13.5vw,68px)}
+.bars{display:grid;gap:12px}.bars-title{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.brow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:14px}
+.blabel{grid-column:1/-1;font-weight:500}.btrack{height:12px;background:#F1EEE8;border-radius:6px;overflow:hidden}
+.bfill{display:block;height:100%;min-width:4px;border-radius:6px;background:#B9C4B3}.brow.hot .bfill{background:var(--orange)}
+.bval{font-weight:600;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}.brow.hot .bval{color:var(--orange)}
 .bigunit{margin:-6px 0 4px;font-size:17px;font-weight:500}
 .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .drops{display:flex;gap:6px;justify-content:space-between}
@@ -179,6 +184,16 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       h = el('h1', s.big && !s.bigAfter ? 'big-title' : '', s.title); wrap.appendChild(h);
       if (s.body) wrap.appendChild(el('p', 'body', s.body));
       if (s.bigAfter) { bigBlock(); if (s.after) wrap.appendChild(el('p', 'body', s.after)); }
+      if (s.bars) {
+        var bc = el('div', 'card bars'); bc.appendChild(el('p', 'bars-title', s.bars.title));
+        s.bars.rows.forEach(function (r) {
+          var row = el('div', 'brow ' + r.tone);
+          row.appendChild(el('span', 'blabel', r.label));
+          var tr = el('span', 'btrack'); var fl = el('span', 'bfill'); fl.style.width = (r.value / s.bars.max * 100) + '%'; tr.appendChild(fl);
+          row.appendChild(tr); row.appendChild(el('span', 'bval', r.text)); bc.appendChild(row);
+        });
+        wrap.appendChild(bc);
+      }
       if (s.drops) {
         var card = el('div', 'card'); var dr = el('div', 'drops');
         for (var d = 0; d < s.drops.ok + s.drops.lost; d++) dr.appendChild(drop(d < s.drops.ok ? '#9FD356' : '#FA824C'));
