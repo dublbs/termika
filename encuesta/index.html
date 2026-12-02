@@ -22,6 +22,10 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);f
 .brand{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 #back{appearance:none;border:1px solid var(--line);background:var(--white);color:var(--ink);width:36px;height:36px;border-radius:999px;font:inherit;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 #back[hidden]{display:grid;visibility:hidden}
+#mark{display:none;width:36px;height:36px;place-items:center}.top.on-welcome #mark{display:grid}.top.on-welcome #back{display:none}
+h1.welcome-title{font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.03em}
+.facts{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:8px;font-size:15px;font-weight:500}
+.facts li{display:flex;align-items:center;gap:10px}.facts li:before{content:"";width:8px;height:8px;border-radius:50%;background:#9FD356;flex:none}
 .progress{height:4px;background:var(--line);max-width:600px;width:calc(100% - 40px);margin:0 auto;border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .4s ease}
 main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column}
@@ -80,6 +84,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 <body>
 <header class="top">
   <button id="back" type="button" aria-label="Volver a la pregunta anterior" hidden>←</button>
+  <span id="mark" aria-hidden="true"><svg width="22" height="26" viewBox="0 0 22 26"><path d="M11 1C11 1 2 11 2 17a9 9 0 0 0 18 0C20 11 11 1 11 1Z" fill="#FA824C"/></svg></span>
   <span class="brand">Termika · Encuesta</span>
 </header>
 <div class="progress" role="progressbar" aria-label="Avance de la encuesta" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
@@ -160,14 +165,20 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     var s = S[i];
     stage.textContent = '';
     backBtn.hidden = (s.type === 'welcome' || s.type === 'end');
+    document.querySelector('.top').classList.toggle('on-welcome', s.type === 'welcome');
     progress();
     var wrap = el('section', 'screen');
     var h;
 
     if (s.type === 'welcome') {
-      wrap.appendChild(el('span', 'label', 'Investigación académica'));
-      h = el('h1', null, s.title); wrap.appendChild(h);
+      wrap.appendChild(el('span', 'label', s.label || 'Investigación académica'));
+      h = el('h1', 'welcome-title', s.title); wrap.appendChild(h);
       wrap.appendChild(el('p', 'body', s.body));
+      if (s.facts) {
+        var fl = el('ul', 'facts');
+        s.facts.forEach(function (f) { fl.appendChild(el('li', null, f)); });
+        wrap.appendChild(fl);
+      }
       var row = el('div', 'actions'); var b = el('button', 'btn', s.button); b.type = 'button';
       b.appendChild(el('span', null, '→')); b.addEventListener('click', next); row.appendChild(b);
       wrap.appendChild(row);

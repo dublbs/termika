@@ -4,8 +4,10 @@ window.TERMIKA = {
   screens: [
     {
       id: 'welcome', type: 'welcome',
-      title: 'Esta encuesta es parte de una investigación académica sobre residuos en la industria láctea del sur de Chile.',
-      body: 'Basta con tu experiencia cotidiana; el tema se explica a medida que avanzas. Dura menos de 7 minutos y es completamente anónima.',
+      label: 'Investigación académica',
+      title: '¿Qué pasa con el suero que deja el queso?',
+      body: 'Esta encuesta forma parte de una memoria de título de INACAP sobre los residuos de la industria láctea del sur de Chile. Con ella se busca conocer qué sabe y qué opina la ciudadanía.',
+      facts: ['Unos 8 minutos', 'Anónima', 'Cada tema se explica antes de preguntar'],
       button: 'Comenzar',
     },
 
