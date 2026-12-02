@@ -24,3 +24,5 @@ Formulario anónimo (una pregunta por pantalla), guardado en Vercel Blob y panel
 
 ## Alternativa sin GitHub
 `npm i -g vercel` y `vercel` dentro de esta carpeta (pide iniciar sesión una vez).
+
+<!-- redeploy: almacén Blob conectado -->
