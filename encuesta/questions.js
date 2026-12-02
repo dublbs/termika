@@ -58,15 +58,15 @@ window.TERMIKA = {
       note: 'Estimación: entre 8 y 9 litros por kilo de queso (ICYTAL-UACh, 2023).' },
 
     { id: 's3b', type: 'story', label: 'El suero como residuo', bigAfter: true,
-      title: 'Un litro de suero contamina al menos 37 veces más que un litro de aguas servidas.',
+      title: 'Un litro de suero contamina al menos 160 veces más que un litro de aguas servidas.',
       body: 'Para degradar el suero, los microorganismos del agua consumen oxígeno. Esa demanda de oxígeno (DBO₅) indica cuánto contamina un líquido: mientras más alta, más oxígeno le quita a ríos y lagos.',
       bars: { title: 'Demanda de oxígeno (DBO₅), en miligramos por litro', rows: [
-        { label: 'Límite para descargar a un río', value: 35, text: '35', tone: 'ref' },
-        { label: 'Aguas servidas urbanas', value: 457, text: '110 a 804', tone: 'ref' },
-        { label: 'Aguas de plantas lácteas de la Región Metropolitana', value: 2000, text: '1.000 a 3.000', tone: 'ref' },
-        { label: 'Aguas de una quesería artesanal', value: 6000, text: 'hasta 6.000', tone: 'ref' },
-        { label: 'Suero de leche', value: 40000, text: '30.000 a 50.000', tone: 'hot' } ], max: 50000 },
-      note: 'Cálculo: 30.000 (mínimo del suero) ÷ 804 (máximo de aguas servidas urbanas) ≈ 37. Fuentes: INIA, Boletín 437, cap. 7 (suero); ACHS, 2009 (plantas lácteas y queserías); EULA, Universidad de Concepción (aguas servidas); D.S. 90 (límite de descarga a ríos).' },
+        { label: 'Límite general para descargar a un río', value: 35, text: '35', tone: 'ref' },
+        { label: 'Aguas servidas domésticas', value: 250, text: '250', tone: 'ref' },
+        { label: 'Aguas de la industria láctea (valores medios)', value: 2000, text: '1.000 a 3.000', tone: 'ref' },
+        { label: 'Aguas de industrias queseras', value: 6000, text: 'cerca de 6.000', tone: 'ref' },
+        { label: 'Suero de leche', value: 45000, text: '40.000 a 50.000', tone: 'hot' } ], max: 50000 },
+      note: 'Cálculo: 40.000 (mínimo del suero) ÷ 250 (aguas servidas domésticas) = 160. Fuentes: CONAMA Región Metropolitana, Guía para el control y prevención de la contaminación industrial: fabricación de productos lácteos (2001); D.S. 609/1998 (MOP), Tabla 2; D.S. 90/2000 (SEGPRES), Tabla 1.' },
 
     { id: 'q12', type: 'single', title: '¿Sabías que el suero de leche contiene proteínas y se usa como ingrediente de otros alimentos?', required: true,
       options: ['Sí, lo sabía', 'No lo sabía'] },
